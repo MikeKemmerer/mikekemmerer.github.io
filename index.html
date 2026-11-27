@@ -9,27 +9,38 @@
   <meta property="og:url" content="https://mikekemmerer.github.io/">
   <meta property="og:title" content="Mike Kemmerer — Engineering Portfolio">
   <meta property="og:description" content="Side-project portfolio: church AV automation, cloud streaming, sermon pipelines, PTZ camera control, and always-on streaming systems.">
+  <meta property="og:image" content="https://mikekemmerer.github.io/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mike Kemmerer's engineering portfolio, shown as a terminal alongside the Ambient Streamer operator interface.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mike Kemmerer — Engineering Portfolio">
   <meta name="twitter:description" content="Side-project portfolio: church AV automation, cloud streaming, sermon pipelines, PTZ camera control, and always-on streaming systems.">
+  <meta name="twitter:image" content="https://mikekemmerer.github.io/images/social-preview.png">
+  <meta name="twitter:image:alt" content="Mike Kemmerer's engineering portfolio, shown as a terminal alongside the Ambient Streamer operator interface.">
   <meta name="theme-color" content="#07090c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2307090c'/><text x='4' y='23' font-size='18' font-family='monospace' font-weight='700' fill='%23e8b931'>&gt;_</text></svg>">
-  <noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-zoom{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <!-- ═══════════════════════ SCROLL PROGRESS ═══════════════════════ -->
-<div class="scroll-progress" id="scrollProgress"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ═══════════════════════ NAVIGATION ═══════════════════════ -->
+<a class="skip-link" href="#projects">Skip to projects</a>
 <nav class="nav" id="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="#intro" class="nav-logo"><span class="nav-logo-user">mk</span><span class="nav-logo-sep">@</span>portfolio<span class="nav-logo-prompt">:~$</span></a>
+    <a href="#projects" class="nav-fallback">Projects</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <div class="nav-links" id="navLinks">
+      <a href="#projects">projects</a>
       <a href="#livestream">streaming</a>
       <a href="#azure">cloud</a>
       <a href="#sermons">sermons</a>
@@ -39,106 +50,128 @@
       <a href="#monitoring">monitoring</a>
       <a href="#home">home</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
 <main>
 
 <!-- ═══════════════════════ INTRO ═══════════════════════ -->
-<section id="intro" class="intro" data-path="~">
+<section id="intro" tabindex="-1" class="intro" data-path="~">
   <div class="intro-content container">
-    <div class="term" role="img" aria-label="Terminal introducing Mike Kemmerer, Security Operations Engineer at Microsoft">
+    <div class="term">
       <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>mike@portfolio: ~</span></div>
       <div class="term-body">
-        <div class="t-line" style="--d:.3s"><span class="t-prompt">$</span> <span class="typed" style="--n:6;--d:.3s">whoami</span></div>
-        <div class="t-out" style="--d:.8s">
+        <div class="t-line" aria-hidden="true"><span class="t-prompt">$</span> <span class="typed" style="--n:6;--d:0s">whoami</span></div>
+        <div class="t-out">
           <h1 class="intro-name">Mike Kemmerer</h1>
           <span class="intro-role">Security Operations Engineer · Microsoft</span>
         </div>
 
-        <div class="t-line" style="--d:1.4s"><span class="t-prompt">$</span> <span class="typed" style="--n:13;--d:1.4s">ls ~/projects</span></div>
-        <div class="t-out" style="--d:2.1s"><span class="t-dir">church-av/</span>  <span class="t-dir">streaming/</span>  <span class="t-dir">home/</span></div>
+        <div class="t-line" aria-hidden="true"><span class="t-prompt">$</span> <span class="typed" style="--n:13;--d:.35s">ls ~/projects</span></div>
+        <div class="t-out" aria-hidden="true"><span class="t-dir">church-av/</span> <span class="t-dir">streaming/</span> <span class="t-dir">home/</span></div>
 
-        <div class="t-line" style="--d:2.6s"><span class="t-prompt">$</span> <span class="typed" style="--n:14;--d:2.6s">cat about.txt</span></div>
-        <div class="t-out" style="--d:3.4s">
+        <div class="t-line" aria-hidden="true"><span class="t-prompt">$</span> <span class="typed" style="--n:13;--d:1s">cat about.txt</span></div>
+        <div class="t-out">
           <p class="intro-subtitle">I write software for real hardware: a church's broadcast setup, a 24/7 streaming engine, and a bitcoin-mining space heater at home.</p>
         </div>
 
-        <div class="t-out intro-cta" style="--d:3.9s">
-          <a href="#story" class="btn btn-primary">see the work</a>
-          <a href="https://github.com/MikeKemmerer" class="btn btn-ghost" target="_blank" rel="noopener">github ↗</a>
+        <div class="intro-cta">
+          <a href="#projects" class="btn btn-primary">See the work</a>
+          <a href="https://github.com/MikeKemmerer" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="t-line" style="--d:4.3s"><span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
+        <div class="t-line" aria-hidden="true"><span class="t-prompt">$</span> <span class="cursor"></span></div>
       </div>
     </div>
   </div>
   <div class="scroll-indicator" aria-hidden="true"><div class="scroll-arrow"></div></div>
 </section>
 
+<!-- ═══════════════════════ PROJECT INDEX ═══════════════════════ -->
+<section id="projects" tabindex="-1" class="project-index" data-path="~/projects" aria-labelledby="projectsTitle">
+  <div class="container">
+    <h2 id="projectsTitle">Projects</h2>
+    <div class="project-index-groups">
+      <div>
+        <h3>Church AV</h3>
+        <ul class="project-index-links">
+          <li><a href="#livestream">LiveStreamScheduler</a></li>
+          <li><a href="#azure">YT Azure Streamer</a></li>
+          <li><a href="#sermons">Sermon Pipeline</a></li>
+          <li><a href="#cameras">Camera Control</a></li>
+          <li><a href="#calendar">Church Calendar</a></li>
+          <li><a href="#kiosk">VideoKiosk2</a></li>
+          <li><a href="#monitoring">Church Monitoring</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Home projects</h3>
+        <ul class="project-index-links">
+          <li><a href="#mining">MinerManager</a></li>
+          <li><a href="#ambient">Ambient Streamer</a></li>
+          <li><a href="#fitness">Fitness Instructor Music</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════ THE STORY ═══════════════════════ -->
-<section id="story" class="story-section" data-path="~/story.md">
+<section id="story" tabindex="-1" class="story-section" data-path="~/story.md">
   <div class="container">
     <div class="story-text">
-      <div class="story-cmd reveal"><span class="t-prompt">$</span> cat story.md</div>
-      <p class="story-lead reveal">
+      <h2 class="story-cmd"><span class="t-prompt" aria-hidden="true">$ cat </span>story.md</h2>
+      <p class="story-lead">
         Saint Demetrios Greek Orthodox Church in Seattle wanted to livestream the
         Divine Liturgy for parishioners who couldn't be there in person.
         I'm a software engineer and a member of the parish, so I started building it.
       </p>
-      <p class="story-body reveal">
+      <p class="story-body">
         The first piece was the livestream itself. Each problem that came after it got
         its own tool: scheduling, streaming from the cloud, editing sermons, controlling
         cameras, lobby displays, and monitoring all of it. They share a calendar and a
         few APIs, and each one lives in its own repository.
-      </p>
-      <p class="story-body story-cta-text reveal">
-        The chapters below cover each piece.
       </p>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════ CHAPTER 1: LIVESTREAMSCHEDULER ═══════════════════════ -->
-<section id="livestream" class="project-section" data-path="~/church-av/livestream-scheduler">
+<section id="livestream" tabindex="-1" class="project-section" data-path="~/church-av/livestream-scheduler">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/livestream-scheduler</em>$</span>
       <span class="ch-num">chapter 01</span>
     </div>
     <div class="project-grid">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> LiveStream<wbr>Scheduler</h2>
-        <p class="project-tagline reveal">Matches the parish calendar to YouTube broadcasts.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> LiveStream<wbr>Scheduler</h2>
+        <p class="project-tagline">Matches the parish calendar to YouTube broadcasts.</p>
+        <p class="project-desc">
           A command-line tool and web dashboard that reads upcoming services from the
           parish Google Calendar and checks which ones already have a YouTube broadcast.
-          Matching is by start time. Services without a match show up as unscheduled,
-          with titles and descriptions ready to copy into YouTube and Facebook.
+          Matching starts with the service time and falls back to n-gram title similarity.
+          Unmatched services get copy-ready titles and descriptions for YouTube and Facebook.
         </p>
         <ul class="project-features">
-          <li class="reveal">Start-time matching between calendar events and broadcasts, with n-gram title similarity as a fallback</li>
-          <li class="reveal">Mission Control dashboard with scheduled, recorded, and unscheduled views; reports stream to the page as they generate</li>
-          <li class="reveal">Reference panel with saint and feast information for each service day, from the GOARCH feed and Synaxaria</li>
-          <li class="reveal">Scope is scheduling and coverage analysis. Sermon editing lives in sermon-pipeline.</li>
+          <li>Mission Control dashboard with scheduled, recorded, and unscheduled views; reports stream to the page as they generate</li>
+          <li>Reference panel with saint and feast information for each service day, from the GOARCH feed and Synaxaria</li>
+          <li>Scheduling and coverage stay here; editing happens in <a href="#sermons">Sermon Pipeline</a></li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">YouTube API</span>
           <span class="tech-tag">Google Calendar</span>
           <span class="tech-tag">SSE</span>
           <span class="tech-tag">yt-dlp</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/LiveStreamScheduler" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/LiveStreamScheduler" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-right">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>mission-control</span></div>
-          <img src="images/livestream-1.jpeg" alt="LiveStreamScheduler dashboard showing scheduled streams" loading="lazy">
-          <figcaption>Scheduling dashboard with stream status</figcaption>
+          <img src="images/livestream-1.jpeg" width="1763" height="1652" alt="LiveStreamScheduler dashboard showing scheduled streams" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/livestream-1.jpeg"><span>Scheduling dashboard with stream status</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -146,30 +179,30 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 2: YT-AZURE-STREAMER ═══════════════════════ -->
-<section id="azure" class="project-section alt" data-path="~/church-av/yt-azure-streamer">
+<section id="azure" tabindex="-1" class="project-section alt" data-path="~/church-av/yt-azure-streamer">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/yt-azure-streamer</em>$</span>
       <span class="ch-num">chapter 02</span>
     </div>
     <div class="project-grid reverse">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> YT Azure <wbr>Streamer</h2>
-        <p class="project-tagline reveal">A streaming VM that runs only when a stream is scheduled.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> YT Azure <wbr>Streamer</h2>
+        <p class="project-tagline">A streaming VM that runs only when a stream is scheduled.</p>
+        <p class="project-desc">
           One ARM template deployment creates a VM that plays a recorded service from
           Blob Storage to YouTube Live with ffmpeg. Azure Automation starts the VM two
           minutes before each scheduled stream and deallocates it two minutes after, so
           compute is only billed while a stream is running.
         </p>
         <ul class="project-features">
-          <li class="reveal">Interactive <code>deploy.sh</code> and <code>deploy.ps1</code> scripts check name availability, soft-deleted Key Vaults, and regional VM support before deploying</li>
-          <li class="reveal">The stream key and web UI credentials live in Key Vault, and the VM reads them with a managed identity, so no secrets sit on disk</li>
-          <li class="reveal">Recordings are mounted from Blob Storage with blobfuse2</li>
-          <li class="reveal">Weekly schedules are edited in the web UI and synced to the Automation Account</li>
-          <li class="reveal">Password-protected web UI behind Caddy: playlist editing, an up-next queue, start and stop controls, logs, and system monitoring. TLS comes from Let's Encrypt when a custom domain is set.</li>
+          <li>Interactive <code>deploy.sh</code> and <code>deploy.ps1</code> scripts check name availability, soft-deleted Key Vaults, and regional VM support before deploying</li>
+          <li>The stream key and web UI credentials live in Key Vault, and the VM reads them with a managed identity, so no secrets sit on disk</li>
+          <li>Recordings are mounted from Blob Storage with blobfuse2</li>
+          <li>Weekly schedules are edited in the web UI and synced to the Automation Account</li>
+          <li>Password-protected web UI behind Caddy: playlist editing, an up-next queue, start and stop controls, logs, and system monitoring. TLS comes from Let's Encrypt when a custom domain is set.</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Azure ARM</span>
           <span class="tech-tag">Key Vault</span>
           <span class="tech-tag">Automation</span>
@@ -178,12 +211,12 @@
           <span class="tech-tag">ffmpeg</span>
           <span class="tech-tag">Caddy</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/yt-azure-streamer" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/yt-azure-streamer" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame arch reveal-left">
+        <figure class="screenshot-frame arch">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>architecture.txt</span></div>
-          <pre class="arch-diagram" role="img" aria-label="Diagram: weekly schedule triggers Azure Automation, which starts a VM that reads recordings from Blob Storage and a stream key from Key Vault, then streams to YouTube Live.">
+          <pre class="arch-diagram" tabindex="0" role="img" aria-label="Diagram: weekly schedule triggers Azure Automation, which starts a VM that reads recordings from Blob Storage and a stream key from Key Vault, then streams to YouTube Live.">
  weekly schedule
         │
         ▼
@@ -199,10 +232,10 @@
  (recordings)    (stream key)</pre>
           <figcaption>The template wires the VM, storage, vault, and schedule together</figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>web-ui</span></div>
-          <img src="images/azure-1.jpeg" alt="Streamer web UI showing the now-playing video, upcoming queue, playback controls, and service health" loading="lazy">
-          <figcaption>Web UI: now playing, queue controls, and service health</figcaption>
+          <img src="images/azure-1.jpeg" width="760" height="1300" alt="Streamer web UI showing the now-playing video, upcoming queue, playback controls, and service health" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/azure-1.jpeg"><span>Web UI: now playing, queue controls, and service health</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -210,17 +243,17 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 3: SERMON-PIPELINE ═══════════════════════ -->
-<section id="sermons" class="project-section" data-path="~/church-av/sermon-pipeline">
+<section id="sermons" tabindex="-1" class="project-section" data-path="~/church-av/sermon-pipeline">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/sermon-pipeline</em>$</span>
       <span class="ch-num">chapter 03</span>
     </div>
     <div class="project-grid">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Sermon <wbr>Pipeline</h2>
-        <p class="project-tagline reveal">Finds the sermon in a full-service recording and prepares it for YouTube.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Sermon <wbr>Pipeline</h2>
+        <p class="project-tagline">Finds the sermon in a full-service recording and prepares it for YouTube.</p>
+        <p class="project-desc">
           A post-processing pipeline for broadcast recordings. It locates the sermon inside
           the full service, cuts it out, writes a title and description, and picks candidate
           clips for YouTube Shorts. The steps are exposed as tools on an MCP server that a
@@ -228,14 +261,13 @@
           style rules the titles and descriptions need.
         </p>
         <ul class="project-features">
-          <li class="reveal">MCP tools for boundary detection, segment download, Shorts extraction, static-video rendering, and package validation</li>
-          <li class="reveal">Sermon start and end come from the transcript. If that fails, the pipeline falls back to long silences, and a comparison script shows redetected boundaries next to the old ones.</li>
-          <li class="reveal">Each sermon is its own directory with metadata, transcript, and boundaries. The index files are append-only JSONL and can be rebuilt from the directories.</li>
-          <li class="reveal">Work is split by how mechanical it is: scripts for bulk jobs, tools for single actions, skills for judgment calls, and an agent to sequence them</li>
-          <li class="reveal">Audio is normalized to -14 LUFS, and there is a batch workflow for the 2021 to 2024 archive</li>
-          <li class="reveal">Fetches the weekly GOARCH Kids Sunday School lesson with headless Chromium and adds it to the liturgy description</li>
+          <li>Sermon start and end come from the transcript. If that fails, the pipeline falls back to long silences, and a comparison script shows redetected boundaries next to the old ones.</li>
+          <li>Scripts handle bulk jobs; MCP tools handle individual steps such as static-video rendering and package validation</li>
+          <li>Each sermon is its own directory with metadata, transcript, and boundaries. The index files are append-only JSONL and can be rebuilt from the directories.</li>
+          <li>Audio is normalized to -14 LUFS, and there is a batch workflow for the 2021 to 2024 archive</li>
+          <li>Fetches the weekly GOARCH Kids Sunday School lesson with headless Chromium and adds it to the liturgy description</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">MCP</span>
           <span class="tech-tag">Playwright</span>
@@ -243,12 +275,12 @@
           <span class="tech-tag">FFmpeg</span>
           <span class="tech-tag">VS Code Agents</span>
         </div>
-        <p class="project-note reveal"><span class="repo-badge">repo: private</span> The source isn't public.</p>
+        <p class="project-note"><span class="repo-badge">repo: private</span> The source isn't public.</p>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame arch reveal-right">
+        <figure class="screenshot-frame arch">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>pipeline.txt</span></div>
-          <pre class="arch-diagram" role="img" aria-label="Diagram: a broadcast recording is transcribed and its sermon boundaries detected, producing a per-sermon package, from which segments and Shorts are extracted.">
+          <pre class="arch-diagram" tabindex="0" role="img" aria-label="Diagram: a broadcast recording is transcribed and its sermon boundaries detected, producing a per-sermon package, from which segments and Shorts are extracted.">
  broadcast recording
         │ prepare_date · get_transcript
         ▼
@@ -272,50 +304,50 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 4: CAMERAS ═══════════════════════ -->
-<section id="cameras" class="project-section alt" data-path="~/church-av/cameras">
+<section id="cameras" tabindex="-1" class="project-section alt" data-path="~/church-av/cameras">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/cameras</em>$</span>
       <span class="ch-num">chapter 04</span>
     </div>
     <div class="project-grid reverse">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Camera Control</h2>
-        <p class="project-tagline reveal">PTZ camera control from any browser.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Camera Control</h2>
+        <p class="project-tagline">PTZ camera control from any browser.</p>
+        <p class="project-desc">
           A browser console for Panasonic AW-series PTZ cameras, with ONVIF support for
-          other brands. A multi-camera dashboard puts each camera in its own controller with
-          preset recall, live MJPEG/HLS preview, and a captures gallery. Sequences step
-          through saved presets on a timer.
+          other brands. The dashboard gives each camera its own iframe controller with preset
+          recall and live MJPEG/HLS preview. An operator can steer a camera directly or
+          let a timed sequence step through its saved positions.
         </p>
         <ul class="project-features">
-          <li class="reveal">Multi-camera dashboard; each camera runs in its own iframe controller</li>
-          <li class="reveal">Canvas-based virtual joystick for pan and tilt</li>
-          <li class="reveal">Sequences run in auto, semi-auto, or boomerang mode, with a countdown to the next preset and a default speed per sequence</li>
-          <li class="reveal">Preset speed slider from X-Slow to XX-Fast</li>
-          <li class="reveal">ONVIF through a PHP SOAP proxy that handles WS-Security digest authentication</li>
-          <li class="reveal">Captures gallery with multi-select zip download</li>
-          <li class="reveal">A written reference for the AW-HE40 CGI API, kept in the repo</li>
+          <li>Canvas-based virtual joystick for pan and tilt</li>
+          <li>Sequences run in auto, semi-auto, or boomerang mode, with a countdown and default speed per sequence. Operators can adjust preset speed from X-Slow to XX-Fast.</li>
+          <li>ONVIF runs through a PHP SOAP proxy with WS-Security digest authentication. The repository also documents the AW-HE40 CGI API.</li>
+          <li>Captures gallery with multi-select zip download</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">JavaScript</span>
           <span class="tech-tag">PHP</span>
           <span class="tech-tag">ONVIF/SOAP</span>
           <span class="tech-tag">Apache</span>
           <span class="tech-tag">Canvas API</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/cameras" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/cameras" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ptz-control</span></div>
-          <img src="images/cameras-1.png" alt="Single camera PTZ control with presets" loading="lazy">
-          <figcaption>PTZ presets with thumbnail grid</figcaption>
+          <picture>
+            <source type="image/webp" srcset="images/cameras-1-480.webp 480w, images/cameras-1-960.webp 960w" sizes="(max-width: 60rem) 90vw, 32rem">
+            <img src="images/cameras-1.png" width="1545" height="778" alt="Single camera PTZ control with presets" loading="lazy">
+          </picture>
+          <figcaption><a class="screenshot-original" href="images/cameras-1.png"><span>PTZ presets with thumbnail grid</span><span>View full size</span></a></figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>sequence-run</span></div>
-          <img src="images/cameras-2.png" alt="Mobile view of camera sequence running with progress pips and countdown" loading="lazy">
-          <figcaption>Sequence running on mobile with live countdown</figcaption>
+          <img src="images/cameras-2.png" width="240" height="411" alt="Mobile view of camera sequence running with progress pips and countdown" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/cameras-2.png"><span>Sequence running on mobile with live countdown</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -323,48 +355,53 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 5: CHURCH-CALENDAR ═══════════════════════ -->
-<section id="calendar" class="project-section" data-path="~/church-av/church-calendar">
+<section id="calendar" tabindex="-1" class="project-section" data-path="~/church-av/church-calendar">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/church-calendar</em>$</span>
       <span class="ch-num">chapter 05</span>
     </div>
     <div class="project-grid">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Church Calendar</h2>
-        <p class="project-tagline reveal">A full-screen calendar for the lobby TVs.</p>
-        <p class="project-desc reveal">
-          A Flask app that shows upcoming events from Google Calendar as full-screen slides.
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Church Calendar</h2>
+        <p class="project-tagline">A full-screen calendar for the lobby TVs.</p>
+        <p class="project-desc">
+          A Flask app that shows upcoming events from multiple Google calendars as full-screen slides.
           Flyers and event images from local folders, Google Drive, or Google Photos are
           mixed in between the event slides. It runs on a Raspberry Pi Zero 2W and keeps
-          showing cached events if the network drops.
+          showing locally cached events, up to 90 days ahead by default, if the network drops.
         </p>
         <ul class="project-features">
-          <li class="reveal">Multiple Google calendars, cached locally with a 90-day look-ahead by default</li>
-          <li class="reveal">Images are converted to WebP and resized so the Pi stays responsive</li>
-          <li class="reveal">Six color themes, including a light one. Theme, font, slide speed, and margins are saved in the browser on each display.</li>
-          <li class="reveal">The installer can be re-run safely, and sets up an AppArmor profile in complain mode</li>
-          <li class="reveal">ntfy notifications when something goes wrong</li>
+          <li>Images are converted to WebP and resized so the Pi stays responsive</li>
+          <li>Six color themes, including a light one. Theme, font, slide speed, and margins are saved in the browser on each display.</li>
+          <li>The installer can be re-run safely, and sets up an AppArmor profile in complain mode</li>
+          <li>ntfy notifications when something goes wrong</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">Flask</span>
           <span class="tech-tag">HTML/CSS</span>
           <span class="tech-tag">Google Calendar API</span>
           <span class="tech-tag">ntfy</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/church-calendar" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/church-calendar" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-right">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>calendar-default</span></div>
-          <img src="images/calendar-1.png" alt="Church calendar display with events" loading="lazy">
-          <figcaption>Calendar display with event slides</figcaption>
+          <picture>
+            <source type="image/webp" srcset="images/calendar-1-480.webp 480w, images/calendar-1-960.webp 960w" sizes="(max-width: 60rem) 90vw, 32rem">
+            <img src="images/calendar-1.png" width="1911" height="952" alt="Church calendar display with events" loading="lazy">
+          </picture>
+          <figcaption><a class="screenshot-original" href="images/calendar-1.png"><span>Calendar display with event slides</span><span>View full size</span></a></figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-right">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>calendar-themed</span></div>
-          <img src="images/calendar-2.png" alt="Calendar with different color theme" loading="lazy">
-          <figcaption>Another color theme</figcaption>
+          <picture>
+            <source type="image/webp" srcset="images/calendar-2-480.webp 480w, images/calendar-2-960.webp 960w" sizes="(max-width: 60rem) 90vw, 32rem">
+            <img src="images/calendar-2.png" width="1907" height="949" alt="Calendar with different color theme" loading="lazy">
+          </picture>
+          <figcaption><a class="screenshot-original" href="images/calendar-2.png"><span>Calendar display with an alternate theme</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -372,33 +409,33 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 6: VIDEOKIOSK2 ═══════════════════════ -->
-<section id="kiosk" class="project-section alt" data-path="~/church-av/videokiosk2">
+<section id="kiosk" tabindex="-1" class="project-section alt" data-path="~/church-av/videokiosk2">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/videokiosk2</em>$</span>
       <span class="ch-num">chapter 06</span>
     </div>
     <div class="project-grid reverse">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> VideoKiosk2</h2>
-        <p class="project-tagline reveal">Lobby TVs that show the livestream, then the calendar.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> VideoKiosk2</h2>
+        <p class="project-tagline">Lobby TVs that show the livestream, then the calendar.</p>
+        <p class="project-desc">
           A Raspberry Pi kiosk that plays the HLS livestream in fullscreen VLC. When the
           stream freezes or goes away, VLC is stopped and a fullscreen browser opens a
-          fallback page, which at the church is the calendar. A small scheduler polls an
-          API for upcoming services and restarts the kiosk ahead of each one, so the
+          fallback page: at the church, that is the <a href="#calendar">Church Calendar</a>.
+          A small scheduler polls an API for upcoming services and restarts the kiosk ahead of each one, so the
           stream comes back without anyone touching it.
         </p>
         <ul class="project-features">
-          <li class="reveal">Freeze detection by hashing screen captures, plus CPU-stall detection</li>
-          <li class="reveal">Fallback browser is Midori on Raspberry Pi OS and Falkon on other installs</li>
-          <li class="reveal">HDMI-CEC TV control. The TV goes to standby after the fallback page has been up for an hour, a delay that can be changed.</li>
-          <li class="reveal">Optional Fire TV control over Bluetooth HID: standby, wake with Wake-on-LAN, and HDMI restore, with automatic reconnect</li>
-          <li class="reveal">The standby countdown can be extended or shortened from the monitoring dashboard</li>
-          <li class="reveal">Ubuntu AppArmor profile in complain mode, and ntfy alerts</li>
-          <li class="reveal">The installer generates the wrapper scripts and settings, and can also be run through church-service-installer</li>
+          <li>Freeze detection by hashing screen captures, plus CPU-stall detection</li>
+          <li>Fallback browser is Midori on Raspberry Pi OS and Falkon on other installs</li>
+          <li>HDMI-CEC TV control. The TV goes to standby after the fallback page has been up for an hour, a delay that can be changed.</li>
+          <li>Optional Fire TV control over Bluetooth HID: standby, wake with Wake-on-LAN, and HDMI restore, with automatic reconnect</li>
+          <li>The <a href="#monitoring">Church Monitoring dashboard</a> can adjust the standby countdown remotely</li>
+          <li>Ubuntu AppArmor profile in complain mode, and ntfy alerts</li>
+          <li>The installer generates the wrapper scripts and settings, and can also be run through church-service-installer</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Bash</span>
           <span class="tech-tag">systemd</span>
           <span class="tech-tag">VLC</span>
@@ -406,13 +443,16 @@
           <span class="tech-tag">CEC</span>
           <span class="tech-tag">Bluetooth HID</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/videokiosk2" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/videokiosk2" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>lobby-tv</span></div>
-          <img src="images/kiosk-1.png" alt="VideoKiosk2 running on a lobby display" loading="lazy">
-          <figcaption>Kiosk display running in the church lobby</figcaption>
+          <picture>
+            <source type="image/webp" srcset="images/kiosk-1-480.webp 480w, images/kiosk-1-960.webp 960w" sizes="(max-width: 60rem) 90vw, 32rem">
+            <img src="images/kiosk-1.png" width="1440" height="1080" alt="VideoKiosk2 running on a lobby display" loading="lazy">
+          </picture>
+          <figcaption><a class="screenshot-original" href="images/kiosk-1.png"><span>Kiosk display running in the church lobby</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -420,34 +460,31 @@
 </section>
 
 <!-- ═══════════════════════ CHAPTER 7: CHURCH-MONITORING ═══════════════════════ -->
-<section id="monitoring" class="project-section" data-path="~/church-av/church-monitoring">
+<section id="monitoring" tabindex="-1" class="project-section" data-path="~/church-av/church-monitoring">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@church-av</b>:<em>~/church-monitoring</em>$</span>
       <span class="ch-num">chapter 07</span>
     </div>
     <div class="project-grid">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Church Monitoring</h2>
-        <p class="project-tagline reveal">A dashboard for the church's AV hosts and devices.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Church Monitoring</h2>
+        <p class="project-tagline">A dashboard for the church's AV hosts and devices.</p>
+        <p class="project-desc">
           A monitoring and control dashboard for the Raspberry Pis and other hosts that run
           the church AV. Each host runs a small client that collects metrics, and the server
           queries the clients on demand and caches the results. From the dashboard an
-          operator can restart a service, switch a TV's input, set a standby timer, or take
-          a screenshot of a kiosk's display. Server and clients authenticate each other with
-          mutual TLS.
+          operator can restart a service, switch a TV's input, set a standby timer, or
+          capture a <a href="#kiosk">VideoKiosk2 display</a> screenshot over X11.
+          Server and clients authenticate each other with mutual TLS.
         </p>
         <ul class="project-features">
-          <li class="reveal">Pull-based: the server fetches from clients in parallel and caches the responses</li>
-          <li class="reveal">Mutual TLS, with single-use tokens for enrolling new clients</li>
-          <li class="reveal">Host actions: restart services, CEC power and input, and the standby countdown</li>
-          <li class="reveal">Connectivity checks for devices that run no client, such as cameras and encoders</li>
-          <li class="reveal">Remote screenshots of a kiosk's display through X11</li>
-          <li class="reveal">Calendar image management from the dashboard: upload, archive, and restore</li>
-          <li class="reveal">ntfy alerts on errors, and AppArmor profiles for the server and client CGI scripts</li>
+          <li>Clients enroll with single-use tokens; the server fetches metrics from them in parallel</li>
+          <li>Connectivity checks for devices that run no client, such as cameras and encoders</li>
+          <li>Operators can upload, archive, and restore <a href="#calendar">Church Calendar</a> images</li>
+          <li>ntfy alerts on errors, and AppArmor profiles for the server and client CGI scripts</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Bash</span>
           <span class="tech-tag">CGI</span>
           <span class="tech-tag">mTLS</span>
@@ -455,18 +492,18 @@
           <span class="tech-tag">AppArmor</span>
           <span class="tech-tag">jq</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/church-monitoring" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/church-monitoring" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-right">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>dashboard</span></div>
-          <img src="images/monitoring-1.jpeg" alt="Monitoring dashboard v2 showing three hosts with health metrics, service status, and a host actions menu" loading="lazy">
-          <figcaption>Dashboard v2: host health, service status, and a host actions menu</figcaption>
+          <img src="images/monitoring-1.jpeg" width="1763" height="735" alt="Monitoring dashboard v2 showing three hosts with health metrics, service status, and a host actions menu" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/monitoring-1.jpeg"><span>Host health, service status, and actions</span><span>View full size</span></a></figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-right">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>device-detail</span></div>
-          <img src="images/monitoring-2.jpeg" alt="Monitoring dashboard with remote kiosk screenshots and calendar image management" loading="lazy">
-          <figcaption>Remote screenshots, CEC state, and calendar image management</figcaption>
+          <img src="images/monitoring-2.jpeg" width="1763" height="1107" alt="Monitoring dashboard with remote kiosk screenshots and calendar image management" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/monitoring-2.jpeg"><span>Remote screenshots, CEC state, and calendar images</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -474,51 +511,50 @@
 </section>
 
 <!-- ═══════════════════════ TRANSITION ═══════════════════════ -->
-<section id="home" class="transition-section" data-path="~/home">
+<section id="home" tabindex="-1" class="transition-section" data-path="~/home">
   <div class="transition-content">
-    <p class="transition-text reveal-zoom"><span class="t-prompt">$</span> cd ~/home<span class="transition-dots" aria-hidden="true">…</span></p>
-    <p class="transition-sub reveal">Meanwhile, at home.</p>
+    <p class="transition-text"><span class="t-prompt">$</span> cd ~/home<span class="transition-dots" aria-hidden="true">…</span></p>
+    <p class="transition-sub">Meanwhile, at home.</p>
   </div>
 </section>
 
 <!-- ═══════════════════════ BONUS 1: MINERMANAGER ═══════════════════════ -->
-<section id="mining" class="project-section theme-orange" data-path="~/home/minermanager" data-nav="home">
+<section id="mining" tabindex="-1" class="project-section theme-orange" data-path="~/home/minermanager" data-nav="home">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@home</b>:<em>~/minermanager</em>$</span>
       <span class="ch-num">bonus 01</span>
     </div>
     <div class="project-grid reverse">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Miner<wbr>Manager</h2>
-        <p class="project-tagline reveal">Bitcoin miners that double as a space heater.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Miner<wbr>Manager</h2>
+        <p class="project-tagline">Bitcoin miners that double as a space heater.</p>
+        <p class="project-desc">
           Seattle winters are cold, so some of the house's heat comes from bitcoin miners
           running Braiins OS instead of gas. MinerManager is the dashboard for them. It
-          shows each miner's hashrate, power draw, efficiency, and fan speed, and it can
-          change a miner's power target, enable or disable its pools, or pause and resume
-          mining.
+          shows each miner's hashrate, power draw, efficiency (W/TH), and fan speed, and lets
+          an operator set power targets remotely.
         </p>
         <ul class="project-features">
-          <li class="reveal">Per-miner hashrate, power, efficiency (W/TH), and fan speed with fleet totals, refreshed every 10 seconds</li>
-          <li class="reveal">Power target from presets or a custom value, applied by editing <code>bosminer.toml</code> over SSH</li>
-          <li class="reveal">Pool enable and disable through the CGMiner API</li>
-          <li class="reveal">Pause and resume for individual miners</li>
-          <li class="reveal">SSH key authentication, which replaced sshpass</li>
+          <li>Per-miner stats and fleet totals refresh every 10 seconds</li>
+          <li>Power target from presets or a custom value, applied by editing <code>bosminer.toml</code> over SSH</li>
+          <li>Pool enable and disable through the CGMiner API</li>
+          <li>Pause and resume for individual miners</li>
+          <li>SSH key authentication, which replaced sshpass</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">PHP</span>
           <span class="tech-tag">SSH</span>
           <span class="tech-tag">JavaScript</span>
           <span class="tech-tag">Apache</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/MinerManager" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/MinerManager" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>miner-dashboard</span></div>
-          <img src="images/mining-1.png" alt="MinerManager dashboard showing miner stats" loading="lazy">
-          <figcaption>Miner dashboard with real-time stats</figcaption>
+          <img src="images/mining-1.png" width="1258" height="654" alt="MinerManager dashboard showing miner stats" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/mining-1.png"><span>Miner dashboard with real-time stats</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -526,38 +562,36 @@
 </section>
 
 <!-- ═══════════════════════ BONUS 2: AMBIENT-STREAMER ═══════════════════════ -->
-<section id="ambient" class="project-section alt theme-cyan" data-path="~/home/ambient-streamer" data-nav="home">
+<section id="ambient" tabindex="-1" class="project-section alt theme-cyan" data-path="~/home/ambient-streamer" data-nav="home">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@home</b>:<em>~/ambient-streamer</em>$</span>
       <span class="ch-num">bonus 02</span>
     </div>
     <div class="project-grid">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Ambient <wbr>Streamer</h2>
-        <p class="project-tagline reveal">A 24/7 streaming engine built around never restarting FFmpeg.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Ambient <wbr>Streamer</h2>
+        <p class="project-tagline">A 24/7 streaming engine that keeps FFmpeg running through routine changes.</p>
+        <p class="project-desc">
           A headless engine for multi-channel, 24/7 streams. Each channel has a Liquidsoap
           audio process and an FFmpeg compositor that renders a color-adaptive image
           slideshow and an audio visualization, publishes to YouTube over RTMP, and serves
-          a low-resolution HLS preview. YouTube can end a broadcast after a sustained gap in
-          data, so the design rule is that FFmpeg never restarts, and every feature that
-          changes the stream while it's live goes around that rule.
+          a low-resolution HLS preview. YouTube can end a broadcast after a sustained
+          gap in data, so routine audio and visual changes happen without restarting FFmpeg.
         </p>
-        <div class="stat-row reveal" role="list" aria-label="Measured on a 720p channel">
+        <div class="stat-row" role="list" aria-label="Measured on a 720p channel">
           <div class="stat" role="listitem"><b>0.996×</b><span>realtime speed</span></div>
           <div class="stat" role="listitem"><b>0</b><span>dropped frames</span></div>
           <div class="stat" role="listitem"><b>~1.4 s</b><span>make-before-break restart</span></div>
         </div>
         <ul class="project-features">
-          <li class="reveal">Audio runs in its own Liquidsoap process behind an Icecast fallback mount. Restarting Liquidsoap measured a 0 s gap, where a direct connection stalled the compositor for 18 s.</li>
-          <li class="reveal">Images arrive on a pipe, colors change over ZMQ, and visualization plugins switch with <code>streamselect</code>, all on the running filtergraph</li>
-          <li class="reveal">When FFmpeg does have to restart (resolution, frame rate, encoder), the replacement starts before the old one stops. The gap measured about 1.4 s over 18 restarts, and YouTube sees a new ingest session.</li>
-          <li class="reveal">A FastAPI control plane renders each channel's Compose file and runs the supervisor, watchdog, and scheduler. The operator UI is plain JS with live updates over SSE.</li>
-          <li class="reveal">A channel can deliver to YouTube, to internal HLS video, or to audio-only HLS, and a LAN directory lists what is on air</li>
-          <li class="reveal">Soundboard effects mix over the music behind an arm-then-submit control, without interrupting the stream</li>
+          <li>Images arrive on a pipe, colors change over ZMQ, and visualization plugins switch with <code>streamselect</code>, all on the running filtergraph</li>
+          <li>Resolution, frame rate, and encoder changes require an FFmpeg restart. The restart benchmark above covers 18 replacements started before the old process stopped; YouTube sees a new ingest session.</li>
+          <li>A FastAPI control plane renders each channel's Compose file and runs the supervisor, watchdog, and scheduler. The operator UI is plain JS with live updates over SSE.</li>
+          <li>A channel can deliver to YouTube, to internal HLS video, or to audio-only HLS, and a LAN directory lists what is on air</li>
+          <li>Soundboard effects mix over the music behind an arm-then-submit control, without interrupting the stream</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">FastAPI</span>
           <span class="tech-tag">Docker Compose</span>
@@ -567,12 +601,12 @@
           <span class="tech-tag">Icecast</span>
           <span class="tech-tag">MediaMTX</span>
         </div>
-        <a href="https://github.com/MikeKemmerer/ambient-streamer" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/MikeKemmerer/ambient-streamer" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame arch reveal-right">
+        <figure class="screenshot-frame arch">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>per-channel-pipeline.txt</span></div>
-          <pre class="arch-diagram" role="img" aria-label="Diagram: Liquidsoap sends MP3 to Icecast, which feeds the FFmpeg composer over HTTP. A slideshow producer feeds images over a pipe and ZMQ carries color and plugin commands. The composer publishes RTMP to MediaMTX, which relays to YouTube and an HLS preview.">
+          <pre class="arch-diagram" tabindex="0" role="img" aria-label="Diagram: Liquidsoap sends MP3 to Icecast, which feeds the FFmpeg compositor over HTTP. A slideshow producer feeds images over a pipe and ZMQ carries color and plugin commands. The compositor publishes RTMP to MediaMTX, which relays to YouTube and an HLS preview.">
  liquidsoap ──mp3──▶ icecast ──http──┐
    (restart-safe:      ▲             │
     fallback mount) ───┘             ▼
@@ -584,10 +618,17 @@
                                      └─────▶ HLS preview</pre>
           <figcaption>Each live change has its own path that avoids restarting FFmpeg</figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-right">
+        <div class="case-study">
+          <h3>Restarting audio without stalling video</h3>
+          <p>Restarting Liquidsoap with a direct audio feed stalled the FFmpeg compositor
+            for <strong>18 seconds</strong>. With an Icecast fallback mount, there was
+            <strong>no measured gap</strong>: FFmpeg kept receiving audio while Liquidsoap came back.
+            This test restarted Liquidsoap only, not FFmpeg.</p>
+        </div>
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>operator-ui</span></div>
-          <img src="images/ambient-1.jpeg" alt="Operator UI for a running channel: live preview, pipeline health, and delivery settings" loading="lazy">
-          <figcaption>Operator UI: live preview, pipeline health, and delivery targets</figcaption>
+          <img src="images/ambient-1.jpeg" width="1295" height="795" alt="Operator UI for a running channel: live preview, pipeline health, and delivery settings" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/ambient-1.jpeg"><span>Live preview, pipeline health, and delivery targets</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -595,17 +636,17 @@
 </section>
 
 <!-- ═══════════════════════ BONUS 3: FITNESS-INSTRUCTOR-MUSIC ═══════════════════════ -->
-<section id="fitness" class="project-section theme-green" data-path="~/home/fitness-instructor-music" data-nav="home">
+<section id="fitness" tabindex="-1" class="project-section theme-green" data-path="~/home/fitness-instructor-music" data-nav="home">
   <div class="container">
-    <div class="chapter-bar reveal">
+    <div class="chapter-bar">
       <span class="ch-path"><b>mike@home</b>:<em>~/fitness-instructor-music</em>$</span>
       <span class="ch-num">bonus 03</span>
     </div>
     <div class="project-grid reverse">
       <div class="project-info">
-        <h2 class="project-title reveal"><span class="hash">#</span> Fitness Instructor <wbr>Music</h2>
-        <p class="project-tagline reveal">Class music that plays without a connection.</p>
-        <p class="project-desc reveal">
+        <h2 class="project-title"><span class="hash" aria-hidden="true">#</span> Fitness Instructor <wbr>Music</h2>
+        <p class="project-tagline">Class music that plays without a connection.</p>
+        <p class="project-desc">
           An offline-first web app for teaching a fitness class. One routine holds
           everything for a class: walk-in songs, the set list with timed cues, filler
           between songs, and walk-out songs. Saving writes to the device first and syncs
@@ -614,15 +655,15 @@
           player accounts.
         </p>
         <ul class="project-features">
-          <li class="reveal">Local-first saves kept in IndexedDB and queued for cloud sync. A conflicting revision is never force-overwritten.</li>
-          <li class="reveal">API on Azure Functions and Blob storage with ETag-conditional locks and immutable published revisions. Sessions use secure cookies, CSRF protection, and throttled sign-in.</li>
-          <li class="reveal">Cue and exercise timing follows the audio clock, not UI timer ticks</li>
-          <li class="reveal">Cues can be typed, imported from an Excel template, or dragged to a new time on the track scrubber. A cue can also flash the screen, and class mode keeps the screen awake.</li>
-          <li class="reveal">Equal-power crossfades and silence or recorded filler between songs</li>
-          <li class="reveal">Full-track loudness measurement (BS.1770 / EBU R128) and BPM estimates, both applied only after review</li>
-          <li class="reveal">Service-worker offline shell and stored audio, an in-app update check, drag-to-reorder editing, undo and redo, and Excel and PDF cue-sheet export</li>
+          <li>IndexedDB queues local edits for sync without overwriting conflicting revisions</li>
+          <li>API on Azure Functions and Blob storage with ETag-conditional locks and immutable published revisions. Sessions use secure cookies, CSRF protection, and throttled sign-in.</li>
+          <li>Cue and exercise timing follows the audio clock, not UI timer ticks</li>
+          <li>Cues can be typed, imported from an Excel template, or dragged to a new time on the track scrubber. A cue can also flash the screen, and class mode keeps the screen awake.</li>
+          <li>Equal-power crossfades and silence or recorded filler between songs</li>
+          <li>Full-track loudness measurement (BS.1770 / EBU R128) and BPM estimates, both applied only after review</li>
+          <li>Service-worker offline shell and stored audio, an in-app update check, drag-to-reorder editing, undo and redo, and Excel and PDF cue-sheet export</li>
         </ul>
-        <div class="project-tech reveal">
+        <div class="project-tech">
           <span class="tech-tag">TypeScript</span>
           <span class="tech-tag">Vite</span>
           <span class="tech-tag">Web Audio</span>
@@ -630,13 +671,13 @@
           <span class="tech-tag">Azure Functions</span>
           <span class="tech-tag">Playwright</span>
         </div>
-        <p class="project-note reveal"><span class="repo-badge">status: device-tested</span> Tested successfully on an iPhone, an iPad, and an Android phone. The code is public; the music isn't.</p>
-        <a href="https://github.com/MikeKemmerer/fitness-instructor-music" class="project-link reveal" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
+        <p class="project-note"><span class="repo-badge">status: device-tested</span> Tested successfully on an iPhone, an iPad, and an Android phone. The code is public; the music isn't.</p>
+        <a href="https://github.com/MikeKemmerer/fitness-instructor-music" class="project-link" target="_blank" rel="noopener">view on github <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-screenshots">
-        <figure class="screenshot-frame arch reveal-left">
+        <figure class="screenshot-frame arch">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>save-flow.txt</span></div>
-          <pre class="arch-diagram" role="img" aria-label="Diagram: edits save to IndexedDB on the device, queue until acknowledged, then sync through an Azure Functions API to Blob storage. Publishing creates an immutable revision that Teach mode prepares and plays offline.">
+          <pre class="arch-diagram" tabindex="0" role="img" aria-label="Diagram: edits save to IndexedDB on the device, queue until acknowledged, then sync through an Azure Functions API to Blob storage. Publishing creates an immutable revision that Teach mode prepares and plays offline.">
  edit ──Save──▶ IndexedDB (this device)
                    │ queued until acknowledged
                    ▼
@@ -649,10 +690,10 @@
                                  plays offline</pre>
           <figcaption>Saves go to the device first and sync to the cloud afterward</figcaption>
         </figure>
-        <figure class="screenshot-frame reveal-left">
+        <figure class="screenshot-frame">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>class-mode</span></div>
-          <img src="images/fitness-1.jpeg" alt="Class mode on a phone: current move in large type, next-move countdown, cue-marked progress bar, and playback controls" loading="lazy">
-          <figcaption>Class mode on a phone: current move, countdown, and cue markers</figcaption>
+          <img src="images/fitness-1.jpeg" width="575" height="1027" alt="Class mode on a phone: current move in large type, next-move countdown, cue-marked progress bar, and playback controls" loading="lazy">
+          <figcaption><a class="screenshot-original" href="images/fitness-1.jpeg"><span>Class mode on a phone with countdown and cue markers</span><span>View full size</span></a></figcaption>
         </figure>
       </div>
     </div>
@@ -699,7 +740,7 @@
 <div class="statusbar" aria-hidden="true">
   <span class="sb-mode">NORMAL</span>
   <span class="sb-path" id="sbPath">~</span>
-  <span class="sb-pos" id="sbPos">01/13</span>
+  <span class="sb-pos" id="sbPos">01/14</span>
   <span class="sb-pct" id="sbPct">0%</span>
 </div>
 

@@ -1,7 +1,10 @@
 # Portfolio Screenshots — TODO
 
-Drop each screenshot into the `images/` folder with the exact filename listed below.  
-The site will pick them up automatically — no code changes needed.
+Drop each screenshot into the `images/` folder with the exact filename listed below.
+If the dimensions change, update the matching image's `width` and `height` in `index.html`.
+For `cameras-1`, `calendar-1`, `calendar-2`, and `kiosk-1`, also regenerate the
+480px and 960px wide `.webp` previews at the original aspect ratio. Keep the
+originals for the full-size links.
 
 **Recommended size:** 1600×1000px (16:10) or similar widescreen crop. PNG or JPG.
 

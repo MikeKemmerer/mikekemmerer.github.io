@@ -1,13 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
    MIKE KEMMERER — PORTFOLIO BEHAVIOR
-   Scroll reveals, progress bar, mobile nav, status bar
+   Progress bar, mobile nav, status bar
    No frameworks — vanilla JS
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
-
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var progressBar = document.getElementById('scrollProgress');
   var nav = document.getElementById('nav');
@@ -17,57 +15,36 @@
   var sbPos = document.getElementById('sbPos');
   var sbPct = document.getElementById('sbPct');
   var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-path]'));
-  var navAnchors = navLinks ? Array.prototype.slice.call(navLinks.querySelectorAll('a')) : [];
+  var navAnchors = nav.querySelectorAll('a[href^="#"]');
 
   /* ── MOBILE NAV TOGGLE ── */
   function closeNav() {
-    navLinks.classList.remove('open');
-    navToggle.classList.remove('active');
     navToggle.setAttribute('aria-expanded', 'false');
   }
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', function () {
-      navLinks.classList.toggle('open');
-      navToggle.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', navLinks.classList.contains('open').toString());
+      var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!isOpen));
     });
     navAnchors.forEach(function (link) { link.addEventListener('click', closeNav); });
-  }
-
-  /* ── SCROLL REVEALS (once per element) ── */
-  var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom');
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('active'); });
-  } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -80px 0px', threshold: 0.1 });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  }
-
-  /* ── SMOOTH SCROLL FOR ANCHORS ── */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var target = document.querySelector(this.getAttribute('href'));
-      if (!target) return;
-      e.preventDefault();
-      var top = target.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top: top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    nav.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        closeNav();
+        navToggle.focus();
+      }
     });
-  });
+    document.addEventListener('focusin', function (event) {
+      if (!nav.contains(event.target) && navToggle.getAttribute('aria-expanded') === 'true') closeNav();
+    });
+    nav.classList.add('enhanced');
+  }
 
   /* ── SCROLL-DRIVEN STATE ── */
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
   function currentSectionIndex() {
-    var marker = window.innerHeight * 0.4;
+    var marker = Math.max(window.innerHeight * 0.4, nav.offsetHeight + 16);
     var idx = 0;
     for (var i = 0; i < sections.length; i++) {
       if (sections[i].getBoundingClientRect().top <= marker) idx = i;
@@ -78,11 +55,11 @@
   var lastIdx = -1;
 
   function update() {
-    var scrollTop = window.scrollY;
+    var scrollTop = Math.max(0, window.scrollY);
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
     var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
 
-    progressBar.style.width = pct + '%';
+    progressBar.style.transform = 'scaleX(' + pct / 100 + ')';
     nav.classList.toggle('scrolled', scrollTop > 60);
 
     if (sbPct) sbPct.textContent = Math.round(pct) + '%';
@@ -98,7 +75,11 @@
 
     var key = section.getAttribute('data-nav') || section.id;
     navAnchors.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + key);
+      if (a.getAttribute('href') === '#' + key) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
+      }
     });
   }
 
